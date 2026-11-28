@@ -14,7 +14,7 @@ Brasília, DF · aberto a vagas de AI Engineer (remoto ou Brasília)
 
 ## Quem sou
 
-Venho de mais de 8 anos em tecnologia, dados e operações: atendimento a usuários, treinamentos, indicadores e dashboards em Power BI. Isso me deu um olhar de quem já viu sistema falhar na mão de quem usa, e é por isso que me importo com testar e medir, não só com a demo funcionando.
+Tenho 3 anos de experiência em tecnologia, com atendimento a usuários, treinamentos, indicadores e dashboards em Power BI. Isso me deu um olhar de quem já viu sistema falhar na mão de quem usa, e é por isso que me importo com testar e medir, não só com a demo funcionando.
 
 Sou formado em Análise e Desenvolvimento de Sistemas (UniCEUB) e estou cursando pós-graduação. Uso ferramentas de IA para desenvolver, leio e reviso o que elas geram, e publico aqui os projetos que construo.
 
