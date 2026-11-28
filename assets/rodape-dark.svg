@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="90" viewBox="0 0 1200 90" role="img" aria-label="Só entra aqui o que está publicado, funcionando e que eu consigo explicar.">
+<defs><linearGradient id="g" x1="0" x2="1">
+  <stop offset="0" stop-color="#58a6ff" stop-opacity="0"/><stop offset=".5" stop-color="#a371f7"/><stop offset="1" stop-color="#58a6ff" stop-opacity="0"/>
+</linearGradient></defs>
+<style>
+  .s { font: 500 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+  .sweep { animation: sweep 4s ease-in-out infinite; }
+  @keyframes sweep { 0% { transform: translateX(-500px); } 100% { transform: translateX(1200px); } }
+</style>
+<rect x="0" y="20" width="1200" height="1" fill="#30363d"/>
+<rect class="sweep" x="0" y="19" width="400" height="3" fill="url(#g)"/>
+<text class="s" x="600" y="64" text-anchor="middle">Só entra aqui o que está publicado, funcionando e que eu consigo explicar.</text>
+</svg>
