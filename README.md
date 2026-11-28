@@ -54,21 +54,19 @@ Projetos públicos, um de cada vez. A tabela muda quando cada um sai.
 
 | Projeto | O que demonstra | Status |
 |---------|-----------------|:------:|
-| **Currículo conversacional** | RAG sobre a minha carreira, só com fatos verificados, citando a fonte e recusando o que não sabe | `a fazer` |
-| **RAG com citação e avaliação** | busca em texto público, citação, recusa, taxa de acerto | `a fazer` |
-| **Agente de triagem de chamados** | ferramentas, classificação, plano B para humano, logs (dados sintéticos) | `a fazer` |
-| **Extração de dados de documentos** | saída estruturada, validação, taxa de acerto | `a fazer` |
-| **Assistente HL7 / FHIR** | leitura e validação de mensagens de saúde sintéticas | `a fazer` |
+| **Currículo conversacional** | RAG sobre a minha carreira, só com fatos verificados, citando a fonte e recusando o que não sabe | a&nbsp;fazer |
+| **RAG com citação e avaliação** | busca em texto público, citação, recusa, taxa de acerto | a&nbsp;fazer |
+| **Agente de triagem de chamados** | ferramentas, classificação, plano B para humano, logs (dados sintéticos) | a&nbsp;fazer |
+| **Extração de dados de documentos** | saída estruturada, validação, taxa de acerto | a&nbsp;fazer |
+| **Assistente HL7 / FHIR** | leitura e validação de mensagens de saúde sintéticas | a&nbsp;fazer |
 
 <br/>
 
 ### Foco técnico
 
-| | |
-|---|---|
-| **IA aplicada** | `LLMs` &nbsp; `Generative AI` &nbsp; `RAG` &nbsp; `Agentes de IA` |
-| **Dados e integração** | `APIs REST` &nbsp; `SQL` &nbsp; `Power BI` |
-| **Ferramentas** | `Git` &nbsp; `GitHub` &nbsp; `VS Code` &nbsp; `Markdown` |
+**IA aplicada** &nbsp; `LLMs` `Generative AI` `RAG` `Agentes de IA`<br/>
+**Dados e integração** &nbsp; `APIs REST` `SQL` `Power BI`<br/>
+**Ferramentas** &nbsp; `Git` `GitHub` `VS Code` `Markdown`
 
 <br/>
 
