@@ -399,47 +399,6 @@ def projetos(t):
                 sub="Um projeto público por vez, cada um com código, avaliação e limites conhecidos. As telas são prévias.")
 
 
-# ---------- 03 trilha ----------
-
-def trilha(t):
-    stages = [("Fundamentos", "SQL · APIs REST", "LLMs e prompts"), ("RAG", "busca · fonte", "recusa"),
-              ("Agentes", "ferramentas", "plano B"), ("Avaliação", "testes · métricas", "erros conhecidos"),
-              ("Produção", "deploy · custo", "monitoramento")]
-    xs = [170 + i * 215 for i in range(5)]
-    y = 186
-    parts = [f'<defs><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="{xs[0]}" x2="{xs[1]}" y1="0" y2="0"><stop offset="0" stop-color="{t['a1']}"/><stop offset="1" stop-color="{t['a2']}"/></linearGradient></defs>',
-             f'<line x1="{xs[0]}" y1="{y}" x2="{xs[-1]}" y2="{y}" class="rail"/>',
-             f'<line x1="{xs[0]}" y1="{y}" x2="{xs[1]}" y2="{y}" class="prog"/>']
-    for i, (name, l1, l2) in enumerate(stages):
-        x = xs[i]
-        cls = "done" if i == 0 else "now" if i == 1 else "next"
-        parts.append(f'<g class="in" style="animation-delay:{.1+i*.12:.2f}s">')
-        if cls == "now":
-            parts.append(f'<circle cx="{x}" cy="{y}" r="16" class="halo"/>')
-        parts.append(f'<circle cx="{x}" cy="{y}" r="9" class="st {cls}"/>')
-        parts.append(f'<text class="sn {cls}" x="{x}" y="{y+42}" text-anchor="middle">{esc(name)}</text>'
-                     f'<text class="sl" x="{x}" y="{y+64}" text-anchor="middle">{esc(l1)}</text>'
-                     f'<text class="sl" x="{x}" y="{y+84}" text-anchor="middle">{esc(l2)}</text></g>')
-    parts.append(f'<g class="in" style="animation-delay:.8s"><text class="here" x="{xs[1]}" y="{y-32}" text-anchor="middle">estou aqui</text>'
-                 f'<path d="M{xs[1]-5},{y-24} L{xs[1]},{y-18} L{xs[1]+5},{y-24}" class="arrow"/></g>')
-    css = f'''.rail {{ stroke: {t['border']}; stroke-width: 3; stroke-dasharray: 2 6; stroke-linecap: round; }}
-  .prog {{ stroke: url(#gl); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 215; animation: draw 1.6s .3s ease-out both; }}
-  @keyframes draw {{ from {{ stroke-dashoffset: 215; }} to {{ stroke-dashoffset: 0; }} }}
-  .st {{ stroke-width: 2; }}
-  .st.done {{ fill: {t['a1']}; stroke: {t['a1']}; }}
-  .st.now {{ fill: {t['bg']}; stroke: {t['a2']}; stroke-width: 3; }}
-  .st.next {{ fill: {t['bg']}; stroke: {t['border']}; }}
-  .halo {{ fill: {t['a2']}; opacity: .25; animation: halo 2s ease-out infinite; transform-box: fill-box; transform-origin: center; }}
-  @keyframes halo {{ 0% {{ transform: scale(.6); opacity: .45; }} 100% {{ transform: scale(1.6); opacity: 0; }} }}
-  .sn {{ font: 700 17px {FONT}; fill: {t['text']}; }} .sn.next {{ fill: {t['muted']}; }}
-  .sl {{ font: 400 13.5px {FONT}; fill: {t['muted']}; }}
-  .here {{ font: 700 13px {MONO}; fill: {t['a2']}; }}
-  .arrow {{ fill: none; stroke: {t['a2']}; stroke-width: 2; animation: bob 1.4s ease-in-out infinite; }}
-  @keyframes bob {{ 50% {{ transform: translateY(3px); }} }}'''
-    return card(t, 310, "03", "Trilha AI Engineer", "".join(parts), css,
-                sub="Onde estou na função. Cada etapa termina com um projeto público.")
-
-
 def rodape(t):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="90" viewBox="0 0 1200 90" role="img" aria-label="Só entra aqui o que está publicado, funcionando e que eu consigo explicar.">
 <defs><linearGradient id="g" x1="0" x2="1">
@@ -459,7 +418,7 @@ def rodape(t):
 
 os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
 for name, t in THEMES.items():
-    for kind, fn in (("header", header), ("quem-sou", quem_sou), ("projetos", projetos), ("trilha", trilha), ("rodape", rodape)):
+    for kind, fn in (("header", header), ("quem-sou", quem_sou), ("projetos", projetos), ("rodape", rodape)):
         with open(os.path.join(OUT, "assets", f"{kind}-{name}.svg"), "w") as f:
             f.write(fn(t))
 print("ok")

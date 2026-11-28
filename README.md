@@ -19,12 +19,6 @@
 </picture>
 <br/>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/v6/trilha-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/v6/trilha-light.svg" />
-  <img width="100%" src="./assets/v6/trilha-dark.svg" alt="Trilha AI Engineer: Fundamentos (SQL, APIs REST, LLMs e prompts) → RAG (busca, fonte, recusa; estou aqui) → Agentes (ferramentas, plano B) → Avaliação (testes, métricas, erros conhecidos) → Produção (deploy, custo, monitoramento)." />
-</picture>
-<br/>
-<picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/v6/rodape-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/v6/rodape-light.svg" />
   <img width="100%" src="./assets/v6/rodape-dark.svg" alt="Só entra aqui o que está publicado, funcionando e que eu consigo explicar." />
