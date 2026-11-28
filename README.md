@@ -4,7 +4,7 @@
 <div align="center">
 
 <a href="https://github.com/thomazleal">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&duration=3200&pause=900&color=70A5FD&center=true&vCenter=true&width=640&height=50&lines=Construo+aplica%C3%A7%C3%B5es+com+IA+generativa;RAG+que+cita+a+fonte+e+recusa+o+que+n%C3%A3o+sabe;Agentes+de+IA+com+limites+e+plano+B;Medir+antes+de+afirmar" alt="Frases animadas" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&duration=3200&pause=900&color=70A5FD&center=true&vCenter=true&width=820&height=50&lines=Construo+aplica%C3%A7%C3%B5es+com+IA+generativa;RAG+que+cita+a+fonte+e+recusa+o+que+n%C3%A3o+sabe;Agentes+de+IA+com+limites+e+plano+B;Medir+antes+de+afirmar" alt="Frases animadas" />
 </a>
 
 <br/>
@@ -80,9 +80,9 @@ Projetos públicos, um de cada vez. A tabela muda quando cada um sai.
 
 **Dados e integração**
 
-![APIs REST](https://img.shields.io/badge/APIs%20REST-0d1117?style=for-the-badge)
-![SQL](https://img.shields.io/badge/SQL-0d1117?style=for-the-badge)
-![Power BI](https://img.shields.io/badge/Power%20BI-0d1117?style=for-the-badge&logo=powerbi&logoColor=F2C811)
+![APIs REST](https://img.shields.io/badge/APIs%20REST-30363d?style=for-the-badge)
+![SQL](https://img.shields.io/badge/SQL-30363d?style=for-the-badge)
+![Power BI](https://img.shields.io/badge/Power%20BI-30363d?style=for-the-badge&logo=powerbi&logoColor=F2C811)
 
 **Ferramentas**
 
