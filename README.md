@@ -31,7 +31,7 @@ Quatro projetos públicos, um de cada vez. A tabela é atualizada quando cada um
 
 | # | Projeto | O que demonstra | Status |
 |---|---------|-----------------|--------|
-| 0 | **Currículo conversacional** | RAG sobre a minha própria carreira, só com fatos verificados, citando a fonte e recusando o que não sabe | em andamento |
+| 0 | **Currículo conversacional** | RAG sobre a minha própria carreira, só com fatos verificados, citando a fonte e recusando o que não sabe | a fazer |
 | 1 | RAG com citação e avaliação | busca em texto público, citação, recusa, taxa de acerto | a fazer |
 | 2 | Agente de triagem de chamados | ferramentas, classificação, plano B para humano, logs (dados sintéticos) | a fazer |
 | 3 | Extração de dados de documentos | saída estruturada, validação, taxa de acerto | a fazer |
