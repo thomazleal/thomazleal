@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="596" viewBox="0 0 1200 596" role="img" aria-label="Quem sou">
+<defs>
+  <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#58a6ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#21262d"/></pattern>
+</defs>
+<style>
+  .num { font: 700 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: url(#g); letter-spacing: 1px; }
+  .title { font: 700 28px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f0f6fc; letter-spacing: -.5px; }
+  .sub { font: 400 16px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #8b949e; }
+  .in { animation: up .8s ease-out both; }
+  @keyframes up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+  @keyframes dash { to { stroke-dashoffset: -22; } }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .lead { font: 500 21px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f0f6fc; letter-spacing: -.2px; }
+  .p { font: 400 16.5px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #8b949e; }
+  .b { font-weight: 700; fill: #f0f6fc; }
+  .lead .b { fill: url(#g); }
+  .fc { fill: #161b22; stroke: #30363d; }
+  .fl { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; text-transform: uppercase; letter-spacing: .6px; }
+  .fv { font: 600 15px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+  .fr { animation: slide .6s ease-out both; }
+  .live { fill: #3fb950; animation: pulse 2s ease-in-out infinite; }
+  .tj rect { fill: #161b22; stroke: #30363d; } .tj text { font: 600 13.5px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #8b949e; }
+  .tj.last rect { stroke: url(#g); stroke-width: 1.6; } .tj.last text { fill: #f0f6fc; }
+  .tjf { fill: none; stroke: #8b949e; stroke-width: 1.4; stroke-dasharray: 4 4; animation: dash 1s linear infinite; }
+  .tja { fill: none; stroke: #8b949e; stroke-width: 1.4; }
+  @keyframes slide { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+</style>
+<rect width="1200" height="596" rx="16" fill="#0d1117" stroke="#30363d"/>
+<rect x="1" y="1" width="1198" height="594" rx="16" fill="url(#dots)"/>
+<rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#g)"/>
+<text class="num" x="80" y="48">01 //</text>
+<text class="title" x="80" y="84">Quem sou</text>
+
+<rect x="80" y="116" width="4" height="322" rx="2" fill="url(#g)"/><text class="lead in" x="104" y="138" style="animation-delay:0.10s">Sou <tspan class="b">Thomaz Leal</tspan>, profissional de tecnologia em Brasília,</text><text class="lead in" x="104" y="172" style="animation-delay:0.18s">em transição para <tspan class="b">AI Engineer</tspan>.</text><text class="p in" x="104" y="220" style="animation-delay:0.26s">Tenho <tspan class="b">3 anos de experiência em tecnologia</tspan>, com suporte a sistemas,</text><text class="p in" x="104" y="248" style="animation-delay:0.34s">treinamento de usuários, consultas SQL e dashboards em Power BI.</text><text class="p in" x="104" y="290" style="animation-delay:0.42s">No suporte, vi de perto o que acontece quando um sistema falha na mão de</text><text class="p in" x="104" y="318" style="animation-delay:0.50s">quem usa. É essa experiência que levo para a IA: <tspan class="b">testar, medir e ter</tspan></text><text class="p in" x="104" y="346" style="animation-delay:0.58s"><tspan class="b">plano B</tspan>, e não só fazer a demo funcionar.</text><text class="p in" x="104" y="388" style="animation-delay:0.66s">Uso IA para desenvolver, mas leio e reviso tudo o que ela gera. Aqui</text><text class="p in" x="104" y="416" style="animation-delay:0.74s">publico o que construo.</text><text class="fl in" x="104" y="466" style="animation-delay:.6s">trajetória</text><g class="tj in" style="animation-delay:0.70s"><rect x="104" y="480" width="200" height="32" rx="16"/><text x="204.0" y="501" text-anchor="middle">Suporte e treinamento</text></g><path class="tjf" d="M310,496 H342"/><path class="tja" d="M336,491 L342,496 L336,501"/><g class="tj in" style="animation-delay:0.85s"><rect x="348" y="480" width="120" height="32" rx="16"/><text x="408.0" y="501" text-anchor="middle">Dados e SQL</text></g><path class="tjf" d="M474,496 H506"/><path class="tja" d="M500,491 L506,496 L500,501"/><g class="tj last in" style="animation-delay:1.00s"><rect x="512" y="480" width="120" height="32" rx="16"/><text x="572.0" y="501" text-anchor="middle">IA aplicada</text></g><rect x="760" y="112" width="360" height="444" rx="14" class="fc"/><circle cx="1092" cy="138" r="5" class="live"/><g class="fr" style="animation-delay:0.30s"><text class="fl" x="784" y="152">função</text><text class="fv" x="784" y="174">AI Engineer</text></g><g class="fr" style="animation-delay:0.40s"><text class="fl" x="784" y="210">experiência</text><text class="fv" x="784" y="232">3 anos em tecnologia</text></g><g class="fr" style="animation-delay:0.50s"><text class="fl" x="784" y="268">formação</text><text class="fv" x="784" y="290">Análise e Desenvolvimento de Sistemas</text><text class="fv" x="784" y="310">UniCEUB</text></g><g class="fr" style="animation-delay:0.60s"><text class="fl" x="784" y="346">pós-graduação (em andamento)</text><text class="fv" x="784" y="368">Data Science</text><text class="fv" x="784" y="388">Desenvolvimento Full Stack</text><text class="fv" x="784" y="408">Engenharia de Software</text></g><g class="fr" style="animation-delay:0.70s"><text class="fl" x="784" y="444">base</text><text class="fv" x="784" y="466">Suporte · SQL · Power BI</text></g><g class="fr" style="animation-delay:0.80s"><text class="fl" x="784" y="502">local</text><text class="fv" x="784" y="524">Brasília, DF · aberto a remoto</text></g>
+</svg>

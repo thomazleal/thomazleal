@@ -131,24 +131,97 @@ def rich(line):
     return "".join(out)
 
 
+def wrap(text, maxc):
+    """Quebra em linhas por número de caracteres visíveis, mantendo os ** de negrito fechados por linha."""
+    lines, cur = [], ""
+    for w in text.split():
+        cand = f"{cur} {w}".strip()
+        if len(cand.replace("**", "")) > maxc and cur:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = cand
+    lines.append(cur)
+    out, carry = [], False
+    for l in lines:
+        if carry:
+            l = "**" + l
+        carry = l.count("**") % 2 == 1
+        out.append(l + "**" if carry else l)
+    return out
+
+
+SOBRE = [
+    "Sou **Thomaz Leal**, profissional de tecnologia em Brasília, em transição para **AI Engineer**.",
+    "Tenho **3 anos de experiência em tecnologia**, com suporte a sistemas, treinamento de usuários, "
+    "consultas SQL e dashboards em Power BI.",
+    "No suporte, vi de perto o que acontece quando um sistema falha na mão de quem usa. É essa experiência "
+    "que levo para a IA: **testar, medir e ter plano B**, e não só fazer a demo funcionar.",
+    "Uso IA para desenvolver, mas leio e reviso tudo o que ela gera. Aqui publico o que construo.",
+]
+
+FICHA = [
+    ("função", ["AI Engineer"]),
+    ("experiência", ["3 anos em tecnologia"]),
+    ("formação", ["Análise e Desenvolvimento de Sistemas", "UniCEUB"]),
+    ("pós-graduação (em andamento)", ["Data Science", "Desenvolvimento Full Stack", "Engenharia de Software"]),
+    ("base", ["Suporte · SQL · Power BI"]),
+    ("local", ["Brasília, DF · aberto a remoto"]),
+]
+
+
 def quem_sou(t):
-    lines = ["Tenho **3 anos de experiência em tecnologia**: atendimento a usuários, treinamentos e indicadores em Power BI.",
-             "Foi ali que vi sistema falhar na mão de quem usa. Por isso me importo com **testar e medir**,",
-             "e não só com a demo funcionando.",
-             None,
-             "Sou formado em **Análise e Desenvolvimento de Sistemas (UniCEUB)** e estou na pós-graduação.",
-             "Uso IA para desenvolver, mas leio e reviso tudo o que ela gera. Aqui publico o que construo."]
-    y, parts = 136, []
-    for i, l in enumerate(lines):
-        if l is None:
-            y += 16
-            continue
-        parts.append(f'<text class="p in" x="104" y="{y}" style="animation-delay:{.1+i*.12:.2f}s">{rich(l)}</text>')
-        y += 31
-    body = f'<rect x="80" y="114" width="4" height="{y-124}" rx="2" fill="url(#g)"/>' + "".join(parts)
-    css = f'''.p {{ font: 400 17.5px {FONT}; fill: {t['muted']}; }}
-  .b {{ font-weight: 700; fill: {t['text']}; }}'''
-    return card(t, y + 22, "01", "Quem sou", body, css)
+    parts, y, k = [], 138, 0
+    for i, par in enumerate(SOBRE):
+        cls = "lead" if i == 0 else "p"
+        for l in wrap(par, 58 if i == 0 else 72):
+            parts.append(f'<text class="{cls} in" x="104" y="{y}" style="animation-delay:{.1+k*.08:.2f}s">{rich(l)}</text>')
+            y += 34 if i == 0 else 28
+            k += 1
+        y += 14
+    parts.insert(0, f'<rect x="80" y="116" width="4" height="{y-14-122}" rx="2" fill="url(#g)"/>')
+    # trajetória: suporte -> dados -> IA
+    parts.append(f'<text class="fl in" x="104" y="{y+8}" style="animation-delay:.6s">trajetória</text>')
+    cx, cyy = 104, y + 22
+    for n, lab in enumerate(["Suporte e treinamento", "Dados e SQL", "IA aplicada"]):
+        w = round(len(lab) * 8 + 32)
+        cls = "tj last" if n == 2 else "tj"
+        parts.append(f'<g class="{cls} in" style="animation-delay:{.7+n*.15:.2f}s"><rect x="{cx}" y="{cyy}" width="{w}" height="32" rx="16"/>'
+                     f'<text x="{cx+w/2}" y="{cyy+21}" text-anchor="middle">{lab}</text></g>')
+        if n < 2:
+            parts.append(f'<path class="tjf" d="M{cx+w+6},{cyy+16} H{cx+w+38}"/><path class="tja" d="M{cx+w+32},{cyy+11} L{cx+w+38},{cyy+16} L{cx+w+32},{cyy+21}"/>')
+        cx += w + 44
+    y = cyy + 32 + 14
+    left_end = y - 14
+
+
+    fx, fy, fw = 760, 112, 360
+    rows, ry = [], fy + 40
+    for j, (lab, vals) in enumerate(FICHA):
+        rows.append(f'<g class="fr" style="animation-delay:{.3+j*.1:.2f}s">'
+                    f'<text class="fl" x="{fx+24}" y="{ry}">{esc(lab)}</text>'
+                    + "".join(f'<text class="fv" x="{fx+24}" y="{ry+22+n*20}">{esc(v)}</text>' for n, v in enumerate(vals))
+                    + "</g>")
+        ry += 22 + len(vals) * 20 + 16
+    fh = ry - fy - 4
+    ficha = (f'<rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" rx="14" class="fc"/>'
+             f'<circle cx="{fx+fw-28}" cy="{fy+26}" r="5" class="live"/>' + "".join(rows))
+    h = max(left_end, fy + fh) + 40
+    css = f'''.lead {{ font: 500 21px {FONT}; fill: {t['text']}; letter-spacing: -.2px; }}
+  .p {{ font: 400 16.5px {FONT}; fill: {t['muted']}; }}
+  .b {{ font-weight: 700; fill: {t['text']}; }}
+  .lead .b {{ fill: url(#g); }}
+  .fc {{ fill: {t['panel']}; stroke: {t['border']}; }}
+  .fl {{ font: 600 11.5px {MONO}; fill: {t['muted']}; text-transform: uppercase; letter-spacing: .6px; }}
+  .fv {{ font: 600 15px {FONT}; fill: {t['text']}; }}
+  .fr {{ animation: slide .6s ease-out both; }}
+  .live {{ fill: {t['ok']}; animation: pulse 2s ease-in-out infinite; }}
+  .tj rect {{ fill: {t['panel']}; stroke: {t['border']}; }} .tj text {{ font: 600 13.5px {FONT}; fill: {t['muted']}; }}
+  .tj.last rect {{ stroke: url(#g); stroke-width: 1.6; }} .tj.last text {{ fill: {t['text']}; }}
+  .tjf {{ fill: none; stroke: {t['muted']}; stroke-width: 1.4; stroke-dasharray: 4 4; animation: dash 1s linear infinite; }}
+  .tja {{ fill: none; stroke: {t['muted']}; stroke-width: 1.4; }}
+  @keyframes slide {{ from {{ opacity: 0; transform: translateX(14px); }} to {{ opacity: 1; transform: none; }} }}'''
+    return card(t, h, "01", "Quem sou", "".join(parts) + ficha, css)
 
 
 # ---------- 02 projetos: prévias animadas ----------
