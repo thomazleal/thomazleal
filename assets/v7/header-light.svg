@@ -12,6 +12,10 @@
   .type { font: 500 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1f2328; }
   .cur { fill: #0969da; }
   .status { font: 500 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #59636e; animation: up .9s .4s ease-out both; }
+  .li { animation: up .9s .55s ease-out both; }
+  .lib { fill: #f6f8fa; stroke: #d0d7de; }
+  .lin { font: 800 13px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #ffffff; }
+  .lit { font: 600 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1f2328; }
   .chip rect { fill: #f6f8fa; stroke: #d0d7de; }
   .chip text { font: 600 14px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1f2328; }
   .chip { animation: pop .6s ease-out both; transform-box: fill-box; transform-origin: center; }
@@ -34,6 +38,12 @@
 
 <circle class="pulse" cx="86" cy="270" r="5" fill="#1a7f37"/>
 <text class="status" x="100" y="275">Aberto a vagas de AI Engineer · Brasília, DF</text>
+<g class="li">
+  <rect x="560" y="256" width="168" height="30" rx="15" class="lib"/>
+  <rect x="572" y="262" width="18" height="18" rx="4" fill="#0A66C2"/>
+  <text x="581" y="276" text-anchor="middle" class="lin">in</text>
+  <text x="600" y="276" class="lit">/in/thomazleal</text>
+</g>
 
 <path class="flow" d="M920,77 H980"/><path class="flow" d="M1040,94 V150"/><path class="flow" d="M980,167 H930"/><path class="flow" d="M850,184 V245 H875"/><path class="flow" d="M1040,184 V245 H1015"/>
 <circle r="5" fill="url(#g)"><animateMotion dur="4s" repeatCount="indefinite" path="M860,77 H1040 V167 H850 V245 H945"/></circle>
