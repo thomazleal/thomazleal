@@ -1,47 +1,31 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/v4/header-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/v4/header-light.svg" />
-  <img width="100%" src="./assets/v4/header-dark.svg" alt="Thomaz Leal, AI Engineer · LLMs · RAG · Agentes de IA. Construo aplicações com IA generativa · RAG que cita a fonte e recusa o que não sabe · Agentes de IA com limites e plano B · Medir antes de afirmar" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/v5/header-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/v5/header-light.svg" />
+  <img width="100%" src="./assets/v5/header-dark.svg" alt="Thomaz Leal, AI Engineer · LLMs · RAG · Agentes de IA. Construindo aplicações com IA generativa · RAG que cita a fonte e recusa o que não sabe · Agentes de IA com limites e plano B · Medir antes de afirmar. Aberto a vagas de AI Engineer · Brasília, DF" />
 </picture>
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/thomazleal/"><img src="https://img.shields.io/badge/LinkedIn-thomazleal-30363d?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <img src="https://img.shields.io/badge/Bras%C3%ADlia%2C%20DF-30363d?style=flat-square" alt="Brasília, DF" />
-  <img src="https://img.shields.io/badge/Aberto%20a%20vagas-AI%20Engineer-238636?style=flat-square" alt="Aberto a vagas: AI Engineer" />
-</p>
+<br/>
+<p align="center"><a href="https://www.linkedin.com/in/thomazleal/"><img src="https://img.shields.io/badge/LinkedIn-thomazleal-30363d?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a></p>
 <br/>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/v4/quem-sou-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/v4/quem-sou-light.svg" />
-  <img width="100%" src="./assets/v4/quem-sou-dark.svg" alt="Quem sou. Tenho 3 anos de experiência em tecnologia, com atendimento a usuários, treinamentos, indicadores e dashboards em Power BI. Isso me deu o olhar de quem já viu sistema falhar na mão de quem usa, e é por isso que me importo com testar e medir, não só com a demo funcionando. Sou formado em Análise e Desenvolvimento de Sistemas (UniCEUB) e estou cursando pós-graduação. Uso ferramentas de IA para desenvolver, leio e reviso o que elas geram, e publico aqui os projetos que construo." />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/v5/quem-sou-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/v5/quem-sou-light.svg" />
+  <img width="100%" src="./assets/v5/quem-sou-dark.svg" alt="Quem sou. Tenho 3 anos de experiência em tecnologia: atendimento a usuários, treinamentos e indicadores em Power BI. Foi ali que vi sistema falhar na mão de quem usa. Por isso me importo com testar e medir, e não só com a demo funcionando. Sou formado em Análise e Desenvolvimento de Sistemas (UniCEUB) e estou na pós-graduação. Uso IA para desenvolver, mas leio e reviso tudo o que ela gera. Aqui publico o que construo." />
 </picture>
-<br/><br/>
+<br/>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/v4/trabalho-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/v4/trabalho-light.svg" />
-  <img width="100%" src="./assets/v4/trabalho-dark.svg" alt="Como eu trabalho. Medir antes de afirmar: perguntas de teste e taxa de acerto no README, inclusive o que errou. Citar a fonte: resposta sem fonte é recusa, não chute. Plano B: se o sistema não sabe, diz que não sabe e passa para uma pessoa. Ler o que a IA escreve: código que não consigo explicar não entra no repositório." />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/v5/projetos-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/v5/projetos-light.svg" />
+  <img width="100%" src="./assets/v5/projetos-dark.svg" alt="Projetos (prévias). 01 Currículo conversacional, próximo: responde sobre a minha carreira só com fatos verificados, cita a fonte e recusa o que não sabe. 02 RAG com citação e avaliação: busca em texto público, cita a fonte e mede a taxa de acerto. 03 Agente de triagem de chamados: classifica chamados e passa para uma pessoa quando não sabe. 04 Extração de dados de documentos: extrai campos em formato estruturado, valida e mede o acerto. 05 Assistente HL7 / FHIR: lê e valida mensagens sintéticas de saúde." />
 </picture>
-<br/><br/>
+<br/>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/v4/fluxo-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/v4/fluxo-light.svg" />
-  <img width="100%" src="./assets/v4/fluxo-dark.svg" alt="Como uma resposta nasce nos meus projetos. Pergunta → Busca nos documentos → Achou trecho relevante? Sim: Gera resposta com o LLM → Resposta + fonte citada. Não: Não tenho essa informação. Os dois caminhos → Avaliação: acerto e citação." />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/v5/trilha-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/v5/trilha-light.svg" />
+  <img width="100%" src="./assets/v5/trilha-dark.svg" alt="Trilha AI Engineer: Fundamentos (SQL, APIs REST, LLMs e prompts) → RAG (busca, fonte, recusa; estou aqui) → Agentes (ferramentas, plano B) → Avaliação (testes, métricas, erros conhecidos) → Produção (deploy, custo, monitoramento)." />
 </picture>
-<br/><br/>
+<br/>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/v4/projetos-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/v4/projetos-light.svg" />
-  <img width="100%" src="./assets/v4/projetos-dark.svg" alt="Em construção. Projetos públicos, um de cada vez: Currículo conversacional; RAG com citação e avaliação; Agente de triagem de chamados; Extração de dados de documentos; Assistente HL7 / FHIR. Todos a fazer." />
-</picture>
-<br/><br/>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/v4/foco-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/v4/foco-light.svg" />
-  <img width="100%" src="./assets/v4/foco-dark.svg" alt="Foco técnico. IA aplicada: LLMs, Generative AI, RAG, Agentes de IA. Dados e integração: APIs REST, SQL, Power BI. Ferramentas: Git, GitHub, VS Code, Markdown." />
-</picture>
-<br/><br/>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/v4/rodape-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/v4/rodape-light.svg" />
-  <img width="100%" src="./assets/v4/rodape-dark.svg" alt="Só entra aqui o que está publicado, funcionando e que eu consigo explicar." />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/v5/rodape-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/v5/rodape-light.svg" />
+  <img width="100%" src="./assets/v5/rodape-dark.svg" alt="Só entra aqui o que está publicado, funcionando e que eu consigo explicar." />
 </picture>

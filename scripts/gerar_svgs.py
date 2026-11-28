@@ -1,4 +1,4 @@
-"""Gera os SVGs animados do perfil (cabeçalho e fluxo RAG), versões clara e escura."""
+"""Gera os SVGs animados do perfil (cabeçalho, seções e rodapé), versões clara e escura."""
 import sys, os
 
 OUT = sys.argv[1]
@@ -12,7 +12,7 @@ THEMES = {
                   a1="#0969da", a2="#8250df", ok="#1a7f37", warn="#9a6700", dots="#eaeef2"),
 }
 
-PHRASES = ["Construo aplicações com IA generativa",
+PHRASES = ["Construindo aplicações com IA generativa",
            "RAG que cita a fonte e recusa o que não sabe",
            "Agentes de IA com limites e plano B",
            "Medir antes de afirmar"]
@@ -87,47 +87,6 @@ def header(t):
 '''
 
 
-def flow(t):
-    def pill(x, y, w, h, lab, cls="node", rx=None):
-        rx = h / 2 if rx is None else rx
-        lines = lab.split("|")
-        ty = y + h / 2 + 5 - (len(lines) - 1) * 9
-        tx = "".join(f'<tspan x="{x+w/2}" dy="{0 if i==0 else 18}">{l}</tspan>' for i, l in enumerate(lines))
-        return f'<g class="{cls}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}"/><text x="{x+w/2}" y="{ty}" text-anchor="middle">{tx}</text></g>'
-
-    nodes = [
-        pill(40, 110, 140, 40, "Pergunta"),
-        pill(230, 110, 190, 40, "Busca nos documentos", rx=8),
-        '<g class="node"><polygon points="455,130 530,72 605,130 530,188"/>'
-        '<text x="530" y="126" text-anchor="middle"><tspan x="530">Achou trecho</tspan><tspan x="530" dy="18">relevante?</tspan></text></g>',
-        pill(670, 40, 200, 50, "Gera resposta|com o LLM", rx=8),
-        pill(910, 40, 200, 50, "Resposta + fonte citada", "node good"),
-        pill(670, 170, 250, 50, "Não tenho essa informação", "node warn"),
-        pill(960, 170, 210, 50, "Avaliação:|acerto e citação", "node eval", rx=10),
-    ]
-    edges = ["M180,130 H230", "M420,130 H455", "M530,72 V65 H670", "M870,65 H910",
-             "M1010,90 V170", "M530,188 V195 H670", "M920,195 H960"]
-    yes = "M110,130 H530 V65 H1010 V195"
-    no = "M110,130 H530 V195 H1065"
-    body = f'''<g transform="translate(0,96)">
-{''.join(f'<path class="flow" d="{d}"/>' for d in edges)}
-<text class="lab" x="585" y="58" fill="{t['ok']}">sim</text>
-<text class="lab" x="585" y="214" fill="{t['warn']}">não</text>
-<circle r="6" fill="{t['ok']}"><animateMotion dur="6s" repeatCount="indefinite" path="{yes}"/></circle>
-<circle r="6" fill="{t['warn']}"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite" path="{no}"/></circle>
-{''.join(nodes)}
-</g>'''
-    css = f'''
-  .node rect, .node polygon {{ fill: {t['panel']}; stroke: {t['border']}; stroke-width: 1.2; }}
-  .node text {{ font: 600 14px {FONT}; fill: {t['text']}; }}
-  .good rect {{ stroke: {t['ok']}; }}
-  .warn rect {{ stroke: {t['warn']}; }}
-  .eval rect {{ stroke: url(#g); stroke-width: 1.6; }}
-  .flow {{ fill: none; stroke: {t['muted']}; stroke-width: 1.4; stroke-dasharray: 5 6; animation: dash 1s linear infinite; }}
-  .lab {{ font: 600 12px {MONO}; }}'''
-    return card(t, 340, "03", "Como uma resposta nasce nos meus projetos", body, css)
-
-
 # ---------- moldura comum das seções ----------
 
 def card(t, h, num, title, body, css="", sub=None):
@@ -173,12 +132,12 @@ def rich(line):
 
 
 def quem_sou(t):
-    lines = ["Tenho **3 anos de experiência em tecnologia**, com atendimento a usuários, treinamentos, indicadores",
-             "e dashboards em Power BI. Isso me deu o olhar de quem já viu sistema falhar na mão de quem usa,",
-             "e é por isso que me importo com **testar e medir**, não só com a demo funcionando.",
+    lines = ["Tenho **3 anos de experiência em tecnologia**: atendimento a usuários, treinamentos e indicadores em Power BI.",
+             "Foi ali que vi sistema falhar na mão de quem usa. Por isso me importo com **testar e medir**,",
+             "e não só com a demo funcionando.",
              None,
-             "Sou formado em **Análise e Desenvolvimento de Sistemas (UniCEUB)** e estou cursando pós-graduação.",
-             "Uso ferramentas de IA para desenvolver, leio e reviso o que elas geram, e publico aqui os projetos que construo."]
+             "Sou formado em **Análise e Desenvolvimento de Sistemas (UniCEUB)** e estou na pós-graduação.",
+             "Uso IA para desenvolver, mas leio e reviso tudo o que ela gera. Aqui publico o que construo."]
     y, parts = 136, []
     for i, l in enumerate(lines):
         if l is None:
@@ -192,102 +151,220 @@ def quem_sou(t):
     return card(t, y + 22, "01", "Quem sou", body, css)
 
 
-def trabalho(t):
-    items = [("Medir antes de afirmar", ["Perguntas de teste e taxa de", "acerto no README, inclusive", "o que errou."]),
-             ("Citar a fonte", ["Resposta sem fonte é recusa,", "não chute."]),
-             ("Plano B", ["Se o sistema não sabe, diz que", "não sabe e passa para uma", "pessoa."]),
-             ("Ler o que a IA escreve", ["Código que não consigo", "explicar não entra no", "repositório."])]
-    w, gap, x0, y0, h = 245, 20, 80, 116, 200
-    icons = [
-        # barras que sobem e descem (medir)
-        lambda cx, cy: "".join(
-            f'<rect x="{cx-13+i*10}" y="{cy-4}" width="6" height="14" rx="1.5" class="ico-f" style="transform-box:fill-box;transform-origin:bottom;animation:bar 2.4s {i*.3:.1f}s ease-in-out infinite"/>'
-            for i in range(3)),
-        # documento com linha destacada (fonte)
-        lambda cx, cy: f'<rect x="{cx-10}" y="{cy-13}" width="20" height="26" rx="3" class="ico-s"/>'
-                       + "".join(f'<line x1="{cx-5}" x2="{cx+5}" y1="{cy-6+i*6}" y2="{cy-6+i*6}" class="ico-s" style="animation:pulse 2.4s {i*.8:.1f}s infinite"/>' for i in range(3)),
-        # caminho que se divide (plano B)
-        lambda cx, cy: f'<path d="M{cx-12},{cy} H{cx-2} L{cx+10},{cy-9} M{cx-2},{cy} L{cx+10},{cy+9}" class="ico-s flowi"/>'
-                       f'<circle cx="{cx+10}" cy="{cy-9}" r="2.5" class="ico-f"/><circle cx="{cx+10}" cy="{cy+9}" r="2.5" fill="{t["warn"]}"/>',
-        # lupa que passeia (ler)
-        lambda cx, cy: f'<g style="animation:scan 3s ease-in-out infinite"><circle cx="{cx-3}" cy="{cy-3}" r="8" class="ico-s"/>'
-                       f'<line x1="{cx+3}" y1="{cy+3}" x2="{cx+11}" y2="{cy+11}" class="ico-s"/></g>',
-    ]
-    parts = []
-    for i, (title, desc) in enumerate(items):
-        x = x0 + i * (w + gap)
-        cx, cy = x + 44, y0 + 46
-        d = "".join(f'<text class="d" x="{x+24}" y="{y0+120+j*21}">{esc(l)}</text>' for j, l in enumerate(desc))
-        parts.append(f'''<g class="c" style="animation-delay:{.15+i*.15:.2f}s">
-<rect x="{x}" y="{y0}" width="{w}" height="{h}" rx="12" class="box"/>
-<circle cx="{cx}" cy="{cy}" r="22" class="ring"/>
-{icons[i](cx, cy)}
-<text class="t" x="{x+24}" y="{y0+96}">{esc(title)}</text>{d}</g>''')
-    css = f'''.box {{ fill: {t['panel']}; stroke: {t['border']}; }}
-  .ring {{ fill: none; stroke: url(#g); stroke-width: 1.6; }}
-  .ico-s {{ fill: none; stroke: {t['a1']}; stroke-width: 2; stroke-linecap: round; }}
-  .ico-f {{ fill: {t['a1']}; }}
-  .flowi {{ stroke-dasharray: 4 3; animation: dash 1.2s linear infinite; }}
-  .t {{ font: 700 17px {FONT}; fill: {t['text']}; }}
-  .d {{ font: 400 14.5px {FONT}; fill: {t['muted']}; }}
-  .c {{ animation: pop .6s ease-out both; transform-box: fill-box; transform-origin: center; }}
-  @keyframes bar {{ 0%,100% {{ transform: scaleY(.5); }} 50% {{ transform: scaleY(1.3); }} }}
-  @keyframes scan {{ 0%,100% {{ transform: translateX(-3px); }} 50% {{ transform: translateX(4px); }} }}'''
-    return card(t, y0 + h + 40, "02", "Como eu trabalho", "".join(parts), css)
+# ---------- 02 projetos: prévias animadas ----------
+
+class Seq:
+    """Gera keyframes de aparecer/sumir em pontos do ciclo (em %)."""
+    def __init__(self, T):
+        self.T, self.css, self.n = T, [], 0
+
+    def at(self, start, end=93):
+        self.n += 1
+        k = f"s{self.n}"
+        self.css.append(f"@keyframes {k} {{ 0%, {start}% {{ opacity: 0; transform: translateY(6px); }} "
+                        f"{start+3}%, {end}% {{ opacity: 1; transform: none; }} {min(end+4, 100)}%, 100% {{ opacity: 0; }} }}")
+        return f'style="animation: {k} {self.T}s ease-out infinite"'
+
+
+def pill(x, y, label, cls):
+    w = round(len(label) * 7.6 + 24)
+    return w, f'<g class="{cls}"><rect x="{x}" y="{y}" width="{w}" height="24" rx="12"/><text x="{x+w/2}" y="{y+16}" text-anchor="middle">{esc(label)}</text></g>'
+
+
+def chat_bubble(x, y, text, who, attrs):
+    w = round(len(text) * 7.3 + 28)
+    if who == "user":
+        x -= w
+    return w, f'<g {attrs}><rect x="{x}" y="{y}" width="{w}" height="28" rx="14" class="b-{who}"/><text x="{x+14}" y="{y+19}" class="bt">{esc(text)}</text></g>'
+
+
+def prev_curriculo(sx, sy, sw, sh, q):
+    right = sx + 560
+    out = []
+    _, u1 = chat_bubble(right, sy + 16, "Onde você se formou?", "user", q.at(4))
+    out.append(u1)
+    out.append(f'<g {q.at(10, 17)}>' + "".join(f'<circle cx="{sx+30+i*12}" cy="{sy+66}" r="3.5" class="typing" style="animation-delay:{i*.15:.2f}s"/>' for i in range(3)) + "</g>")
+    w, b1 = chat_bubble(sx + 16, sy + 52, "Análise e Desenvolvimento de Sistemas, UniCEUB.", "bot", q.at(19))
+    out.append(b1)
+    out.append(f'<g {q.at(23)}>' + pill(sx + 26 + w, sy + 54, "fonte: formacao.md", "src")[1] + "</g>")
+    _, u2 = chat_bubble(right, sy + 92, "Quantos anos de experiência com Java?", "user", q.at(42))
+    out.append(u2)
+    out.append(f'<g {q.at(48, 55)}>' + "".join(f'<circle cx="{sx+30+i*12}" cy="{sy+142}" r="3.5" class="typing" style="animation-delay:{i*.15:.2f}s"/>' for i in range(3)) + "</g>")
+    w, b2 = chat_bubble(sx + 16, sy + 128, "Não tenho essa informação.", "bot", q.at(57))
+    out.append(b2)
+    out.append(f'<g {q.at(61)}>' + pill(sx + 26 + w, sy + 130, "recusa: sem fonte", "ref")[1] + "</g>")
+
+    # mini fluxo à direita
+    cy = sy + 84
+    fx = sx + 610
+    nodes = [(fx, cy - 14, 90, "pergunta", "fn"), (fx + 115, cy - 14, 80, "busca", "fn"),
+             (fx + 225, sy + 26, 140, "resposta + fonte", "fn ok"), (fx + 225, sy + 114, 140, "não sei", "fn wr")]
+    edges = [f"M{fx+90},{cy} H{fx+115}", f"M{fx+195},{cy} H{fx+210} V{sy+40} H{fx+225}", f"M{fx+210},{cy} V{sy+128} H{fx+225}"]
+    out += [f'<path class="flow" d="{d}"/>' for d in edges]
+    out.append(f'<circle r="5" class="dok"><animateMotion dur="5s" repeatCount="indefinite" path="M{fx+45},{cy} H{fx+210} V{sy+40} H{fx+295}"/></circle>')
+    out.append(f'<circle r="5" class="dwr"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite" path="M{fx+45},{cy} H{fx+210} V{sy+128} H{fx+295}"/></circle>')
+    out += [f'<g class="{c}"><rect x="{x}" y="{y}" width="{w}" height="28" rx="14"/><text x="{x+w/2}" y="{y+19}" text-anchor="middle">{esc(l)}</text></g>' for x, y, w, l, c in nodes]
+    out.append(f'<line x1="{sx+585}" y1="{sy+16}" x2="{sx+585}" y2="{sy+sh-16}" class="sep"/>')
+    return "".join(out)
+
+
+def prev_rag(sx, sy, sw, sh, q):
+    out = [f'<text class="mh" x="{sx+16}" y="{sy+22}">caso</text>',
+           f'<text class="mh" x="{sx+250}" y="{sy+22}">resposta</text>',
+           f'<text class="mh" x="{sx+350}" y="{sy+22}">fonte</text>']
+    rows = [("pergunta 01", "✓", "✓", "ok"), ("pergunta 02", "✓", "✓", "ok"), ("armadilha 01", "recusou", "—", "wr")]
+    for i, (c, r, f, cls) in enumerate(rows):
+        y = sy + 46 + i * 22
+        out.append(f'<text class="mc" x="{sx+16}" y="{y}">{c}</text>')
+        out.append(f'<g {q.at(10+i*18)}><text class="m {cls}" x="{sx+250}" y="{y}">{r}</text><text class="m {cls}" x="{sx+350}" y="{y}">{f}</text></g>')
+    out.append(f'<rect x="{sx+8}" y="{sy+31}" width="{sw-16}" height="21" rx="4" class="scan"><animate attributeName="y" values="{sy+31};{sy+53};{sy+75};{sy+31}" keyTimes="0;.33;.66;1" calcMode="discrete" dur="6s" repeatCount="indefinite"/></rect>')
+    out.append(f'<text class="mf" x="{sx+16}" y="{sy+sh-12}">acerto —  ·  citação —  ·  medidos na publicação</text>')
+    return "".join(out)
+
+
+def prev_triagem(sx, sy, sw, sh, q):
+    out = []
+    rows = [("Não consigo acessar o sistema", "acesso", "tag"), ("Relatório saiu com erro", "relatório", "tag"),
+            ("Pedido fora do que sei resolver", "→ pessoa", "tag wr")]
+    for i, (txt, tag, cls) in enumerate(rows):
+        y = sy + 14 + i * 34
+        out.append(f'<g {q.at(4+i*22)}><rect x="{sx+16}" y="{y}" width="250" height="26" rx="6" class="tk"/>'
+                   f'<text class="bt" x="{sx+28}" y="{y+18}">{esc(txt)}</text></g>')
+        out.append(f'<path class="flow" d="M{sx+272},{y+13} H{sx+330}" {q.at(8+i*22)}/>')
+        out.append(f'<g {q.at(12+i*22)}>' + pill(sx + 338, y + 1, tag, cls)[1] + "</g>")
+    return "".join(out)
+
+
+def prev_extracao(sx, sy, sw, sh, q):
+    out = [f'<rect x="{sx+16}" y="{sy+12}" width="110" height="{sh-24}" rx="6" class="doc"/>']
+    out += [f'<rect x="{sx+28}" y="{sy+26+i*14}" width="{[80, 60, 70, 50, 74, 40][i]}" height="5" rx="2" class="dl"/>' for i in range(6)]
+    out.append(f'<rect x="{sx+18}" y="{sy+14}" width="106" height="3" class="scanl"><animate attributeName="y" values="{sy+14};{sy+sh-17};{sy+14}" dur="3s" repeatCount="indefinite"/></rect>')
+    out.append(f'<path class="flow" d="M{sx+136},{sy+sh/2} H{sx+176}"/>')
+    lines = ["{", '  "emissor": "…",', '  "valor": "…",', '  "vencimento": "…",', '  "válido": true', "}"]
+    for i, l in enumerate(lines):
+        out.append(f'<text class="js" x="{sx+190}" y="{sy+24+i*16}" {q.at(4+i*9)}>{esc(l)}</text>')
+    return "".join(out)
+
+
+def prev_hl7(sx, sy, sw, sh, q):
+    out = []
+    segs = [("MSH", r"|^~\&|LAB|HOSP|…", "cabeçalho"), ("PID", "|1||…||TESTE^PACIENTE", "paciente"),
+            ("OBX", "|1|NM|GLU^Glicose||…|mg/dL", "resultado")]
+    for i, (seg, rest, lab) in enumerate(segs):
+        y = sy + 30 + i * 30
+        out.append(f'<text class="js" x="{sx+16}" y="{y}"><tspan class="seg">{seg}</tspan>{esc(rest)}</text>')
+        out.append(f'<g {q.at(8+i*25, 30+i*25)}>' + pill(sx + 320, y - 17, f"{seg} = {lab}", "src")[1] + "</g>")
+    out.append(f'<rect x="{sx+10}" y="{sy+12}" width="40" height="24" rx="4" class="scan"><animate attributeName="y" values="{sy+12};{sy+42};{sy+72};{sy+12}" keyTimes="0;.33;.66;1" calcMode="discrete" dur="9s" repeatCount="indefinite"/></rect>')
+    return "".join(out)
 
 
 def projetos(t):
-    rows = [("Currículo conversacional", ["RAG sobre a minha carreira, só com fatos verificados,", "citando a fonte e recusando o que não sabe"]),
-            ("RAG com citação e avaliação", ["busca em texto público, citação, recusa, taxa de acerto"]),
-            ("Agente de triagem de chamados", ["ferramentas, classificação, plano B para humano, logs (dados sintéticos)"]),
-            ("Extração de dados de documentos", ["saída estruturada, validação, taxa de acerto"]),
-            ("Assistente HL7 / FHIR", ["leitura e validação de mensagens de saúde sintéticas"])]
-    y, rh, parts = 140, 64, []
-    for i, (name, desc) in enumerate(rows):
-        ry = y + i * (rh + 10)
-        mid = ry + rh / 2
-        dy = mid + 5 - (len(desc) - 1) * 10
-        d = "".join(f'<text class="d" x="450" y="{dy+j*20}">{esc(l)}</text>' for j, l in enumerate(desc))
+    q = Seq(12)
+    big = (80, 140, 1040, 300)
+    small = [(80, 460), (610, 460), (80, 730), (610, 730)]
+    items = [
+        ("01", "Currículo conversacional", "Responde sobre a minha carreira só com fatos verificados, cita a fonte e recusa o que não sabe",
+         "próximo", "RAG · citação · recusa · avaliação", prev_curriculo),
+        ("02", "RAG com citação e avaliação", "Busca em texto público, cita a fonte e mede a taxa de acerto",
+         "planejado", "embeddings · busca · avaliação", prev_rag),
+        ("03", "Agente de triagem de chamados", "Classifica chamados e passa para uma pessoa quando não sabe",
+         "planejado", "agentes · ferramentas · plano B", prev_triagem),
+        ("04", "Extração de dados de documentos", "Extrai campos em formato estruturado, valida e mede o acerto",
+         "planejado", "saída estruturada · validação", prev_extracao),
+        ("05", "Assistente HL7 / FHIR", "Lê e valida mensagens sintéticas de saúde",
+         "planejado", "HL7 v2 · FHIR · sintético", prev_hl7),
+    ]
+    parts = []
+    for i, (num, name, desc, status, tags, fn) in enumerate(items):
+        x, y, w, h = big if i == 0 else (*small[i - 1], 510, 250)
+        sx, sy, sw, sh = x + 24, y + 76, w - 48, h - 76 - 52
+        w2, st = pill(0, 0, status, "next" if status == "próximo" else "plan")
+        w1, pv = pill(0, 0, "prévia", "pv")
+        px = x + w - 24 - w2
         parts.append(f'''<g class="in" style="animation-delay:{.1+i*.12:.2f}s">
-<rect x="80" y="{ry}" width="1040" height="{rh}" rx="12" class="row"/>
-<text class="n" x="104" y="{mid+5}">{i+1:02d}</text>
-<text class="pn" x="148" y="{mid+5}">{esc(name)}</text>{d}
-<rect x="1000" y="{mid-14}" width="96" height="28" rx="14" class="pill"/>
-<circle cx="1018" cy="{mid}" r="4" class="pd" style="animation-delay:{i*.4:.1f}s"/>
-<text class="st" x="1030" y="{mid+5}">a fazer</text></g>''')
-    css = f'''.row {{ fill: {t['panel']}; stroke: {t['border']}; }}
-  .n {{ font: 700 14px {MONO}; fill: url(#g); }}
-  .pn {{ font: 700 16px {FONT}; fill: {t['text']}; }}
-  .d {{ font: 400 14.5px {FONT}; fill: {t['muted']}; }}
-  .pill {{ fill: none; stroke: {t['border']}; stroke-dasharray: 4 4; animation: dash 1.6s linear infinite; }}
-  .pd {{ fill: {t['warn']}; animation: pulse 1.6s ease-in-out infinite; }}
-  .st {{ font: 600 13px {MONO}; fill: {t['muted']}; }}'''
-    h = y + len(rows) * (rh + 10) + 30
-    return card(t, h, "04", "Em construção", "".join(parts), css,
-                sub="Projetos públicos, um de cada vez. A tabela muda quando cada um sai.")
+<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" class="pc"/>
+<text class="pn" x="{x+24}" y="{y+34}"><tspan class="pnum">{num}</tspan>  {esc(name)}</text>
+<text class="pd" x="{x+24}" y="{y+58}">{esc(desc)}</text>
+<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="10" class="scr"/>
+{fn(sx, sy, sw, sh, q)}
+<text class="tg" x="{x+24}" y="{y+h-20}">{esc(tags)}</text>
+<g transform="translate({px - w1 - 8},{y+h-36})">{pv}</g><g transform="translate({px},{y+h-36})">{st}</g>
+</g>''')
+    css = f'''.pc {{ fill: {t['panel']}; stroke: {t['border']}; }}
+  .scr {{ fill: {t['bg']}; stroke: {t['border']}; }}
+  .pn {{ font: 700 17px {FONT}; fill: {t['text']}; }}
+  .pnum {{ font: 700 14px {MONO}; fill: url(#g); }}
+  .pd {{ font: 400 14px {FONT}; fill: {t['muted']}; }}
+  .tg {{ font: 500 12.5px {MONO}; fill: {t['muted']}; }}
+  .pv rect {{ fill: none; stroke: {t['border']}; stroke-dasharray: 3 3; }} .pv text {{ font: 600 12px {MONO}; fill: {t['muted']}; }}
+  .next rect {{ fill: none; stroke: {t['ok']}; }} .next text {{ font: 600 12px {MONO}; fill: {t['ok']}; }}
+  .plan rect {{ fill: none; stroke: {t['border']}; }} .plan text {{ font: 600 12px {MONO}; fill: {t['muted']}; }}
+  .src rect {{ fill: none; stroke: {t['a1']}; }} .src text {{ font: 600 11.5px {MONO}; fill: {t['a1']}; }}
+  .ref rect {{ fill: none; stroke: {t['warn']}; }} .ref text {{ font: 600 11.5px {MONO}; fill: {t['warn']}; }}
+  .tag rect {{ fill: none; stroke: {t['a2']}; }} .tag text {{ font: 600 11.5px {MONO}; fill: {t['a2']}; }}
+  .tag.wr rect {{ stroke: {t['warn']}; }} .tag.wr text {{ fill: {t['warn']}; }}
+  .b-user {{ fill: {t['a1']}; opacity: .18; }} .b-bot {{ fill: {t['panel']}; stroke: {t['border']}; }}
+  .bt {{ font: 500 13px {FONT}; fill: {t['text']}; }}
+  .typing {{ fill: {t['muted']}; animation: pulse 1s ease-in-out infinite; }}
+  .fn rect {{ fill: {t['panel']}; stroke: {t['border']}; }} .fn text {{ font: 600 12.5px {FONT}; fill: {t['text']}; }}
+  .fn.ok rect {{ stroke: {t['ok']}; }} .fn.wr rect {{ stroke: {t['warn']}; }}
+  .dok {{ fill: {t['ok']}; }} .dwr {{ fill: {t['warn']}; }}
+  .flow {{ fill: none; stroke: {t['muted']}; stroke-width: 1.3; stroke-dasharray: 4 5; animation: dash 1s linear infinite; }}
+  .sep {{ stroke: {t['border']}; }}
+  .mh {{ font: 600 11px {MONO}; fill: {t['muted']}; text-transform: uppercase; }}
+  .mc {{ font: 500 12.5px {MONO}; fill: {t['text']}; }}
+  .m {{ font: 700 12.5px {MONO}; }} .m.ok {{ fill: {t['ok']}; }} .m.wr {{ fill: {t['warn']}; }}
+  .mf {{ font: 500 11.5px {MONO}; fill: {t['muted']}; }}
+  .scan {{ fill: {t['a1']}; opacity: .10; }}
+  .tk {{ fill: {t['panel']}; stroke: {t['border']}; }}
+  .doc {{ fill: {t['panel']}; stroke: {t['border']}; }} .dl {{ fill: {t['border']}; }}
+  .scanl {{ fill: {t['a1']}; opacity: .5; }}
+  .js {{ font: 500 12.5px {MONO}; fill: {t['text']}; white-space: pre; }}
+  .seg {{ font-weight: 700; fill: {t['a2']}; }}
+  ''' + "\n  ".join(q.css)
+    return card(t, 1020, "02", "Projetos", "".join(parts), css,
+                sub="Um projeto público por vez, cada um com código, avaliação e limites conhecidos. As telas são prévias.")
 
 
-def foco(t):
-    groups = [("IA aplicada", ["LLMs", "Generative AI", "RAG", "Agentes de IA"]),
-              ("Dados e integração", ["APIs REST", "SQL", "Power BI"]),
-              ("Ferramentas", ["Git", "GitHub", "VS Code", "Markdown"])]
-    y, parts, k = 124, [], 0
-    for gi, (label, chips) in enumerate(groups):
-        parts.append(f'<text class="gl" x="80" y="{y+22}">{esc(label)}</text>')
-        x = 290
-        for c in chips:
-            w = round(len(c) * 9.2 + 32)
-            parts.append(f'<g class="chip{" hl" if gi == 0 else ""}" style="animation-delay:{.1+k*.07:.2f}s"><rect x="{x}" y="{y}" width="{w}" height="34" rx="17"/>'
-                         f'<text x="{x+w/2}" y="{y+22}" text-anchor="middle">{esc(c)}</text></g>')
-            x += w + 12
-            k += 1
-        y += 54
-    css = f'''.gl {{ font: 700 16px {FONT}; fill: {t['text']}; }}
-  .chip rect {{ fill: {t['panel']}; stroke: {t['border']}; }}
-  .hl rect {{ stroke: url(#g); stroke-width: 1.4; }}
-  .chip text {{ font: 600 14px {MONO}; fill: {t['text']}; }}
-  .chip {{ animation: pop .5s ease-out both; transform-box: fill-box; transform-origin: center; }}'''
-    return card(t, y + 20, "05", "Foco técnico", "".join(parts), css)
+# ---------- 03 trilha ----------
+
+def trilha(t):
+    stages = [("Fundamentos", "SQL · APIs REST", "LLMs e prompts"), ("RAG", "busca · fonte", "recusa"),
+              ("Agentes", "ferramentas", "plano B"), ("Avaliação", "testes · métricas", "erros conhecidos"),
+              ("Produção", "deploy · custo", "monitoramento")]
+    xs = [170 + i * 215 for i in range(5)]
+    y = 186
+    parts = [f'<defs><linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="{xs[0]}" x2="{xs[1]}" y1="0" y2="0"><stop offset="0" stop-color="{t['a1']}"/><stop offset="1" stop-color="{t['a2']}"/></linearGradient></defs>',
+             f'<line x1="{xs[0]}" y1="{y}" x2="{xs[-1]}" y2="{y}" class="rail"/>',
+             f'<line x1="{xs[0]}" y1="{y}" x2="{xs[1]}" y2="{y}" class="prog"/>']
+    for i, (name, l1, l2) in enumerate(stages):
+        x = xs[i]
+        cls = "done" if i == 0 else "now" if i == 1 else "next"
+        parts.append(f'<g class="in" style="animation-delay:{.1+i*.12:.2f}s">')
+        if cls == "now":
+            parts.append(f'<circle cx="{x}" cy="{y}" r="16" class="halo"/>')
+        parts.append(f'<circle cx="{x}" cy="{y}" r="9" class="st {cls}"/>')
+        parts.append(f'<text class="sn {cls}" x="{x}" y="{y+42}" text-anchor="middle">{esc(name)}</text>'
+                     f'<text class="sl" x="{x}" y="{y+64}" text-anchor="middle">{esc(l1)}</text>'
+                     f'<text class="sl" x="{x}" y="{y+84}" text-anchor="middle">{esc(l2)}</text></g>')
+    parts.append(f'<g class="in" style="animation-delay:.8s"><text class="here" x="{xs[1]}" y="{y-32}" text-anchor="middle">estou aqui</text>'
+                 f'<path d="M{xs[1]-5},{y-24} L{xs[1]},{y-18} L{xs[1]+5},{y-24}" class="arrow"/></g>')
+    css = f'''.rail {{ stroke: {t['border']}; stroke-width: 3; stroke-dasharray: 2 6; stroke-linecap: round; }}
+  .prog {{ stroke: url(#gl); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 215; animation: draw 1.6s .3s ease-out both; }}
+  @keyframes draw {{ from {{ stroke-dashoffset: 215; }} to {{ stroke-dashoffset: 0; }} }}
+  .st {{ stroke-width: 2; }}
+  .st.done {{ fill: {t['a1']}; stroke: {t['a1']}; }}
+  .st.now {{ fill: {t['bg']}; stroke: {t['a2']}; stroke-width: 3; }}
+  .st.next {{ fill: {t['bg']}; stroke: {t['border']}; }}
+  .halo {{ fill: {t['a2']}; opacity: .25; animation: halo 2s ease-out infinite; transform-box: fill-box; transform-origin: center; }}
+  @keyframes halo {{ 0% {{ transform: scale(.6); opacity: .45; }} 100% {{ transform: scale(1.6); opacity: 0; }} }}
+  .sn {{ font: 700 17px {FONT}; fill: {t['text']}; }} .sn.next {{ fill: {t['muted']}; }}
+  .sl {{ font: 400 13.5px {FONT}; fill: {t['muted']}; }}
+  .here {{ font: 700 13px {MONO}; fill: {t['a2']}; }}
+  .arrow {{ fill: none; stroke: {t['a2']}; stroke-width: 2; animation: bob 1.4s ease-in-out infinite; }}
+  @keyframes bob {{ 50% {{ transform: translateY(3px); }} }}'''
+    return card(t, 310, "03", "Trilha AI Engineer", "".join(parts), css,
+                sub="Onde estou na função. Cada etapa termina com um projeto público.")
 
 
 def rodape(t):
@@ -309,8 +386,7 @@ def rodape(t):
 
 os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
 for name, t in THEMES.items():
-    for kind, fn in (("header", header), ("quem-sou", quem_sou), ("trabalho", trabalho), ("fluxo", flow),
-                     ("projetos", projetos), ("foco", foco), ("rodape", rodape)):
+    for kind, fn in (("header", header), ("quem-sou", quem_sou), ("projetos", projetos), ("trilha", trilha), ("rodape", rodape)):
         with open(os.path.join(OUT, "assets", f"{kind}-{name}.svg"), "w") as f:
             f.write(fn(t))
 print("ok")

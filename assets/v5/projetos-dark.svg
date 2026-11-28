@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1020" viewBox="0 0 1200 1020" role="img" aria-label="Projetos">
+<defs>
+  <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#58a6ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#21262d"/></pattern>
+</defs>
+<style>
+  .num { font: 700 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: url(#g); letter-spacing: 1px; }
+  .title { font: 700 28px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f0f6fc; letter-spacing: -.5px; }
+  .sub { font: 400 16px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #8b949e; }
+  .in { animation: up .8s ease-out both; }
+  @keyframes up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+  @keyframes dash { to { stroke-dashoffset: -22; } }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .pc { fill: #161b22; stroke: #30363d; }
+  .scr { fill: #0d1117; stroke: #30363d; }
+  .pn { font: 700 17px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+  .pnum { font: 700 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: url(#g); }
+  .pd { font: 400 14px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #8b949e; }
+  .tg { font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+  .pv rect { fill: none; stroke: #30363d; stroke-dasharray: 3 3; } .pv text { font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+  .next rect { fill: none; stroke: #3fb950; } .next text { font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #3fb950; }
+  .plan rect { fill: none; stroke: #30363d; } .plan text { font: 600 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+  .src rect { fill: none; stroke: #58a6ff; } .src text { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #58a6ff; }
+  .ref rect { fill: none; stroke: #d29922; } .ref text { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #d29922; }
+  .tag rect { fill: none; stroke: #a371f7; } .tag text { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #a371f7; }
+  .tag.wr rect { stroke: #d29922; } .tag.wr text { fill: #d29922; }
+  .b-user { fill: #58a6ff; opacity: .18; } .b-bot { fill: #161b22; stroke: #30363d; }
+  .bt { font: 500 13px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+  .typing { fill: #8b949e; animation: pulse 1s ease-in-out infinite; }
+  .fn rect { fill: #161b22; stroke: #30363d; } .fn text { font: 600 12.5px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+  .fn.ok rect { stroke: #3fb950; } .fn.wr rect { stroke: #d29922; }
+  .dok { fill: #3fb950; } .dwr { fill: #d29922; }
+  .flow { fill: none; stroke: #8b949e; stroke-width: 1.3; stroke-dasharray: 4 5; animation: dash 1s linear infinite; }
+  .sep { stroke: #30363d; }
+  .mh { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; text-transform: uppercase; }
+  .mc { font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #f0f6fc; }
+  .m { font: 700 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; } .m.ok { fill: #3fb950; } .m.wr { fill: #d29922; }
+  .mf { font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #8b949e; }
+  .scan { fill: #58a6ff; opacity: .10; }
+  .tk { fill: #161b22; stroke: #30363d; }
+  .doc { fill: #161b22; stroke: #30363d; } .dl { fill: #30363d; }
+  .scanl { fill: #58a6ff; opacity: .5; }
+  .js { font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #f0f6fc; white-space: pre; }
+  .seg { font-weight: 700; fill: #a371f7; }
+  @keyframes s1 { 0%, 4% { opacity: 0; transform: translateY(6px); } 7%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s2 { 0%, 10% { opacity: 0; transform: translateY(6px); } 13%, 17% { opacity: 1; transform: none; } 21%, 100% { opacity: 0; } }
+  @keyframes s3 { 0%, 19% { opacity: 0; transform: translateY(6px); } 22%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s4 { 0%, 23% { opacity: 0; transform: translateY(6px); } 26%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s5 { 0%, 42% { opacity: 0; transform: translateY(6px); } 45%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s6 { 0%, 48% { opacity: 0; transform: translateY(6px); } 51%, 55% { opacity: 1; transform: none; } 59%, 100% { opacity: 0; } }
+  @keyframes s7 { 0%, 57% { opacity: 0; transform: translateY(6px); } 60%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s8 { 0%, 61% { opacity: 0; transform: translateY(6px); } 64%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s9 { 0%, 10% { opacity: 0; transform: translateY(6px); } 13%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s10 { 0%, 28% { opacity: 0; transform: translateY(6px); } 31%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s11 { 0%, 46% { opacity: 0; transform: translateY(6px); } 49%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s12 { 0%, 4% { opacity: 0; transform: translateY(6px); } 7%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s13 { 0%, 8% { opacity: 0; transform: translateY(6px); } 11%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s14 { 0%, 12% { opacity: 0; transform: translateY(6px); } 15%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s15 { 0%, 26% { opacity: 0; transform: translateY(6px); } 29%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s16 { 0%, 30% { opacity: 0; transform: translateY(6px); } 33%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s17 { 0%, 34% { opacity: 0; transform: translateY(6px); } 37%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s18 { 0%, 48% { opacity: 0; transform: translateY(6px); } 51%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s19 { 0%, 52% { opacity: 0; transform: translateY(6px); } 55%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s20 { 0%, 56% { opacity: 0; transform: translateY(6px); } 59%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s21 { 0%, 4% { opacity: 0; transform: translateY(6px); } 7%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s22 { 0%, 13% { opacity: 0; transform: translateY(6px); } 16%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s23 { 0%, 22% { opacity: 0; transform: translateY(6px); } 25%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s24 { 0%, 31% { opacity: 0; transform: translateY(6px); } 34%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s25 { 0%, 40% { opacity: 0; transform: translateY(6px); } 43%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s26 { 0%, 49% { opacity: 0; transform: translateY(6px); } 52%, 93% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes s27 { 0%, 8% { opacity: 0; transform: translateY(6px); } 11%, 30% { opacity: 1; transform: none; } 34%, 100% { opacity: 0; } }
+  @keyframes s28 { 0%, 33% { opacity: 0; transform: translateY(6px); } 36%, 55% { opacity: 1; transform: none; } 59%, 100% { opacity: 0; } }
+  @keyframes s29 { 0%, 58% { opacity: 0; transform: translateY(6px); } 61%, 80% { opacity: 1; transform: none; } 84%, 100% { opacity: 0; } }
+</style>
+<rect width="1200" height="1020" rx="16" fill="#0d1117" stroke="#30363d"/>
+<rect x="1" y="1" width="1198" height="1018" rx="16" fill="url(#dots)"/>
+<rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#g)"/>
+<text class="num" x="80" y="48">02 //</text>
+<text class="title" x="80" y="84">Projetos</text>
+<text class="sub" x="80" y="112">Um projeto público por vez, cada um com código, avaliação e limites conhecidos. As telas são prévias.</text>
+<g class="in" style="animation-delay:0.10s">
+<rect x="80" y="140" width="1040" height="300" rx="14" class="pc"/>
+<text class="pn" x="104" y="174"><tspan class="pnum">01</tspan>  Currículo conversacional</text>
+<text class="pd" x="104" y="198">Responde sobre a minha carreira só com fatos verificados, cita a fonte e recusa o que não sabe</text>
+<rect x="104" y="216" width="992" height="172" rx="10" class="scr"/>
+<g style="animation: s1 12s ease-out infinite"><rect x="490" y="232" width="174" height="28" rx="14" class="b-user"/><text x="504" y="251" class="bt">Onde você se formou?</text></g><g style="animation: s2 12s ease-out infinite"><circle cx="134" cy="282" r="3.5" class="typing" style="animation-delay:0.00s"/><circle cx="146" cy="282" r="3.5" class="typing" style="animation-delay:0.15s"/><circle cx="158" cy="282" r="3.5" class="typing" style="animation-delay:0.30s"/></g><g style="animation: s3 12s ease-out infinite"><rect x="120" y="268" width="371" height="28" rx="14" class="b-bot"/><text x="134" y="287" class="bt">Análise e Desenvolvimento de Sistemas, UniCEUB.</text></g><g style="animation: s4 12s ease-out infinite"><g class="src"><rect x="501" y="270" width="161" height="24" rx="12"/><text x="581.5" y="286" text-anchor="middle">fonte: formacao.md</text></g></g><g style="animation: s5 12s ease-out infinite"><rect x="366" y="308" width="298" height="28" rx="14" class="b-user"/><text x="380" y="327" class="bt">Quantos anos de experiência com Java?</text></g><g style="animation: s6 12s ease-out infinite"><circle cx="134" cy="358" r="3.5" class="typing" style="animation-delay:0.00s"/><circle cx="146" cy="358" r="3.5" class="typing" style="animation-delay:0.15s"/><circle cx="158" cy="358" r="3.5" class="typing" style="animation-delay:0.30s"/></g><g style="animation: s7 12s ease-out infinite"><rect x="120" y="344" width="218" height="28" rx="14" class="b-bot"/><text x="134" y="363" class="bt">Não tenho essa informação.</text></g><g style="animation: s8 12s ease-out infinite"><g class="ref"><rect x="348" y="346" width="153" height="24" rx="12"/><text x="424.5" y="362" text-anchor="middle">recusa: sem fonte</text></g></g><path class="flow" d="M804,300 H829"/><path class="flow" d="M909,300 H924 V256 H939"/><path class="flow" d="M924,300 V344 H939"/><circle r="5" class="dok"><animateMotion dur="5s" repeatCount="indefinite" path="M759,300 H924 V256 H1009"/></circle><circle r="5" class="dwr"><animateMotion dur="5s" begin="-2.5s" repeatCount="indefinite" path="M759,300 H924 V344 H1009"/></circle><g class="fn"><rect x="714" y="286" width="90" height="28" rx="14"/><text x="759.0" y="305" text-anchor="middle">pergunta</text></g><g class="fn"><rect x="829" y="286" width="80" height="28" rx="14"/><text x="869.0" y="305" text-anchor="middle">busca</text></g><g class="fn ok"><rect x="939" y="242" width="140" height="28" rx="14"/><text x="1009.0" y="261" text-anchor="middle">resposta + fonte</text></g><g class="fn wr"><rect x="939" y="330" width="140" height="28" rx="14"/><text x="1009.0" y="349" text-anchor="middle">não sei</text></g><line x1="689" y1="232" x2="689" y2="372" class="sep"/>
+<text class="tg" x="104" y="420">RAG · citação · recusa · avaliação</text>
+<g transform="translate(941,404)"><g class="pv"><rect x="0" y="0" width="70" height="24" rx="12"/><text x="35.0" y="16" text-anchor="middle">prévia</text></g></g><g transform="translate(1019,404)"><g class="next"><rect x="0" y="0" width="77" height="24" rx="12"/><text x="38.5" y="16" text-anchor="middle">próximo</text></g></g>
+</g><g class="in" style="animation-delay:0.22s">
+<rect x="80" y="460" width="510" height="250" rx="14" class="pc"/>
+<text class="pn" x="104" y="494"><tspan class="pnum">02</tspan>  RAG com citação e avaliação</text>
+<text class="pd" x="104" y="518">Busca em texto público, cita a fonte e mede a taxa de acerto</text>
+<rect x="104" y="536" width="462" height="122" rx="10" class="scr"/>
+<text class="mh" x="120" y="558">caso</text><text class="mh" x="354" y="558">resposta</text><text class="mh" x="454" y="558">fonte</text><text class="mc" x="120" y="582">pergunta 01</text><g style="animation: s9 12s ease-out infinite"><text class="m ok" x="354" y="582">✓</text><text class="m ok" x="454" y="582">✓</text></g><text class="mc" x="120" y="604">pergunta 02</text><g style="animation: s10 12s ease-out infinite"><text class="m ok" x="354" y="604">✓</text><text class="m ok" x="454" y="604">✓</text></g><text class="mc" x="120" y="626">armadilha 01</text><g style="animation: s11 12s ease-out infinite"><text class="m wr" x="354" y="626">recusou</text><text class="m wr" x="454" y="626">—</text></g><rect x="112" y="567" width="446" height="21" rx="4" class="scan"><animate attributeName="y" values="567;589;611;567" keyTimes="0;.33;.66;1" calcMode="discrete" dur="6s" repeatCount="indefinite"/></rect><text class="mf" x="120" y="646">acerto —  ·  citação —  ·  medidos na publicação</text>
+<text class="tg" x="104" y="690">embeddings · busca · avaliação</text>
+<g transform="translate(396,674)"><g class="pv"><rect x="0" y="0" width="70" height="24" rx="12"/><text x="35.0" y="16" text-anchor="middle">prévia</text></g></g><g transform="translate(474,674)"><g class="plan"><rect x="0" y="0" width="92" height="24" rx="12"/><text x="46.0" y="16" text-anchor="middle">planejado</text></g></g>
+</g><g class="in" style="animation-delay:0.34s">
+<rect x="610" y="460" width="510" height="250" rx="14" class="pc"/>
+<text class="pn" x="634" y="494"><tspan class="pnum">03</tspan>  Agente de triagem de chamados</text>
+<text class="pd" x="634" y="518">Classifica chamados e passa para uma pessoa quando não sabe</text>
+<rect x="634" y="536" width="462" height="122" rx="10" class="scr"/>
+<g style="animation: s12 12s ease-out infinite"><rect x="650" y="550" width="250" height="26" rx="6" class="tk"/><text class="bt" x="662" y="568">Não consigo acessar o sistema</text></g><path class="flow" d="M906,563 H964" style="animation: s13 12s ease-out infinite"/><g style="animation: s14 12s ease-out infinite"><g class="tag"><rect x="972" y="551" width="70" height="24" rx="12"/><text x="1007.0" y="567" text-anchor="middle">acesso</text></g></g><g style="animation: s15 12s ease-out infinite"><rect x="650" y="584" width="250" height="26" rx="6" class="tk"/><text class="bt" x="662" y="602">Relatório saiu com erro</text></g><path class="flow" d="M906,597 H964" style="animation: s16 12s ease-out infinite"/><g style="animation: s17 12s ease-out infinite"><g class="tag"><rect x="972" y="585" width="92" height="24" rx="12"/><text x="1018.0" y="601" text-anchor="middle">relatório</text></g></g><g style="animation: s18 12s ease-out infinite"><rect x="650" y="618" width="250" height="26" rx="6" class="tk"/><text class="bt" x="662" y="636">Pedido fora do que sei resolver</text></g><path class="flow" d="M906,631 H964" style="animation: s19 12s ease-out infinite"/><g style="animation: s20 12s ease-out infinite"><g class="tag wr"><rect x="972" y="619" width="85" height="24" rx="12"/><text x="1014.5" y="635" text-anchor="middle">→ pessoa</text></g></g>
+<text class="tg" x="634" y="690">agentes · ferramentas · plano B</text>
+<g transform="translate(926,674)"><g class="pv"><rect x="0" y="0" width="70" height="24" rx="12"/><text x="35.0" y="16" text-anchor="middle">prévia</text></g></g><g transform="translate(1004,674)"><g class="plan"><rect x="0" y="0" width="92" height="24" rx="12"/><text x="46.0" y="16" text-anchor="middle">planejado</text></g></g>
+</g><g class="in" style="animation-delay:0.46s">
+<rect x="80" y="730" width="510" height="250" rx="14" class="pc"/>
+<text class="pn" x="104" y="764"><tspan class="pnum">04</tspan>  Extração de dados de documentos</text>
+<text class="pd" x="104" y="788">Extrai campos em formato estruturado, valida e mede o acerto</text>
+<rect x="104" y="806" width="462" height="122" rx="10" class="scr"/>
+<rect x="120" y="818" width="110" height="98" rx="6" class="doc"/><rect x="132" y="832" width="80" height="5" rx="2" class="dl"/><rect x="132" y="846" width="60" height="5" rx="2" class="dl"/><rect x="132" y="860" width="70" height="5" rx="2" class="dl"/><rect x="132" y="874" width="50" height="5" rx="2" class="dl"/><rect x="132" y="888" width="74" height="5" rx="2" class="dl"/><rect x="132" y="902" width="40" height="5" rx="2" class="dl"/><rect x="122" y="820" width="106" height="3" class="scanl"><animate attributeName="y" values="820;911;820" dur="3s" repeatCount="indefinite"/></rect><path class="flow" d="M240,867.0 H280"/><text class="js" x="294" y="830" style="animation: s21 12s ease-out infinite">{</text><text class="js" x="294" y="846" style="animation: s22 12s ease-out infinite">  &quot;emissor&quot;: &quot;…&quot;,</text><text class="js" x="294" y="862" style="animation: s23 12s ease-out infinite">  &quot;valor&quot;: &quot;…&quot;,</text><text class="js" x="294" y="878" style="animation: s24 12s ease-out infinite">  &quot;vencimento&quot;: &quot;…&quot;,</text><text class="js" x="294" y="894" style="animation: s25 12s ease-out infinite">  &quot;válido&quot;: true</text><text class="js" x="294" y="910" style="animation: s26 12s ease-out infinite">}</text>
+<text class="tg" x="104" y="960">saída estruturada · validação</text>
+<g transform="translate(396,944)"><g class="pv"><rect x="0" y="0" width="70" height="24" rx="12"/><text x="35.0" y="16" text-anchor="middle">prévia</text></g></g><g transform="translate(474,944)"><g class="plan"><rect x="0" y="0" width="92" height="24" rx="12"/><text x="46.0" y="16" text-anchor="middle">planejado</text></g></g>
+</g><g class="in" style="animation-delay:0.58s">
+<rect x="610" y="730" width="510" height="250" rx="14" class="pc"/>
+<text class="pn" x="634" y="764"><tspan class="pnum">05</tspan>  Assistente HL7 / FHIR</text>
+<text class="pd" x="634" y="788">Lê e valida mensagens sintéticas de saúde</text>
+<rect x="634" y="806" width="462" height="122" rx="10" class="scr"/>
+<text class="js" x="650" y="836"><tspan class="seg">MSH</tspan>|^~\&amp;|LAB|HOSP|…</text><g style="animation: s27 12s ease-out infinite"><g class="src"><rect x="954" y="819" width="138" height="24" rx="12"/><text x="1023.0" y="835" text-anchor="middle">MSH = cabeçalho</text></g></g><text class="js" x="650" y="866"><tspan class="seg">PID</tspan>|1||…||TESTE^PACIENTE</text><g style="animation: s28 12s ease-out infinite"><g class="src"><rect x="954" y="849" width="130" height="24" rx="12"/><text x="1019.0" y="865" text-anchor="middle">PID = paciente</text></g></g><text class="js" x="650" y="896"><tspan class="seg">OBX</tspan>|1|NM|GLU^Glicose||…|mg/dL</text><g style="animation: s29 12s ease-out infinite"><g class="src"><rect x="954" y="879" width="138" height="24" rx="12"/><text x="1023.0" y="895" text-anchor="middle">OBX = resultado</text></g></g><rect x="644" y="818" width="40" height="24" rx="4" class="scan"><animate attributeName="y" values="818;848;878;818" keyTimes="0;.33;.66;1" calcMode="discrete" dur="9s" repeatCount="indefinite"/></rect>
+<text class="tg" x="634" y="960">HL7 v2 · FHIR · sintético</text>
+<g transform="translate(926,944)"><g class="pv"><rect x="0" y="0" width="70" height="24" rx="12"/><text x="35.0" y="16" text-anchor="middle">prévia</text></g></g><g transform="translate(1004,944)"><g class="plan"><rect x="0" y="0" width="92" height="24" rx="12"/><text x="46.0" y="16" text-anchor="middle">planejado</text></g></g>
+</g>
+</svg>
