@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Thomaz Leal, AI Engineer · LLMs · RAG · Agentes de IA">
+<defs>
+  <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0969da"/><stop offset="1" stop-color="#8250df"/></linearGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#eaeef2"/></pattern>
+  <clipPath id="c0"><rect x="104" y="216" width="0" height="28"><animate attributeName="width" values="0;401;401;0;0" keyTimes="0;0.10;0.21;0.25;1" dur="16s" begin="0s" repeatCount="indefinite"/></rect></clipPath><clipPath id="c1"><rect x="104" y="216" width="0" height="28"><animate attributeName="width" values="0;477;477;0;0" keyTimes="0;0.10;0.21;0.25;1" dur="16s" begin="4s" repeatCount="indefinite"/></rect></clipPath><clipPath id="c2"><rect x="104" y="216" width="0" height="28"><animate attributeName="width" values="0;379;379;0;0" keyTimes="0;0.10;0.21;0.25;1" dur="16s" begin="8s" repeatCount="indefinite"/></rect></clipPath><clipPath id="c3"><rect x="104" y="216" width="0" height="28"><animate attributeName="width" values="0;238;238;0;0" keyTimes="0;0.10;0.21;0.25;1" dur="16s" begin="12s" repeatCount="indefinite"/></rect></clipPath>
+</defs>
+<style>
+  .name { font: 700 58px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1f2328; letter-spacing: -1.5px; animation: up .9s ease-out both; }
+  .role { font: 500 22px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #59636e; animation: up .9s .2s ease-out both; }
+  .role tspan.hl { fill: url(#g); font-weight: 700; }
+  .prompt { font: 700 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0969da; }
+  .type { font: 500 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1f2328; }
+  .cur { fill: #0969da; }
+  .status { font: 500 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #59636e; animation: up .9s .4s ease-out both; }
+  .chip rect { fill: #f6f8fa; stroke: #d0d7de; }
+  .chip text { font: 600 14px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1f2328; }
+  .chip { animation: pop .6s ease-out both; transform-box: fill-box; transform-origin: center; }
+  .flow { fill: none; stroke: #0969da; stroke-width: 1.6; stroke-dasharray: 5 7; opacity: .7; animation: dash 1s linear infinite; }
+  .pulse { animation: pulse 2s ease-in-out infinite; }
+  @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+  @keyframes dash { to { stroke-dashoffset: -24; } }
+  @keyframes pulse { 50% { opacity: .25; } }
+</style>
+<rect width="1200" height="300" rx="16" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="1" y="1" width="1198" height="298" rx="16" fill="url(#dots)"/>
+<rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#g)"/>
+
+<text class="name" x="80" y="118">Thomaz Leal</text>
+<text class="role" x="82" y="160"><tspan class="hl">AI Engineer</tspan> · LLMs · RAG · Agentes de IA</text>
+
+<text class="prompt" x="80" y="236">&gt;</text>
+<text class="type" x="104" y="236" clip-path="url(#c0)">Construo aplicações com IA generativa</text><rect class="cur" x="104" y="220" width="10" height="20" opacity="0"><animate attributeName="x" values="104;507;507;104;104" keyTimes="0;0.10;0.21;0.25;1" dur="16s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.249;0.25;1" calcMode="discrete" dur="16s" begin="0s" repeatCount="indefinite"/></rect><text class="type" x="104" y="236" clip-path="url(#c1)">RAG que cita a fonte e recusa o que não sabe</text><rect class="cur" x="104" y="220" width="10" height="20" opacity="0"><animate attributeName="x" values="104;583;583;104;104" keyTimes="0;0.10;0.21;0.25;1" dur="16s" begin="4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.249;0.25;1" calcMode="discrete" dur="16s" begin="4s" repeatCount="indefinite"/></rect><text class="type" x="104" y="236" clip-path="url(#c2)">Agentes de IA com limites e plano B</text><rect class="cur" x="104" y="220" width="10" height="20" opacity="0"><animate attributeName="x" values="104;485;485;104;104" keyTimes="0;0.10;0.21;0.25;1" dur="16s" begin="8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.249;0.25;1" calcMode="discrete" dur="16s" begin="8s" repeatCount="indefinite"/></rect><text class="type" x="104" y="236" clip-path="url(#c3)">Medir antes de afirmar</text><rect class="cur" x="104" y="220" width="10" height="20" opacity="0"><animate attributeName="x" values="104;344;344;104;104" keyTimes="0;0.10;0.21;0.25;1" dur="16s" begin="12s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.249;0.25;1" calcMode="discrete" dur="16s" begin="12s" repeatCount="indefinite"/></rect>
+
+<circle class="pulse" cx="86" cy="270" r="5" fill="#1a7f37"/>
+<text class="status" x="100" y="275">Aberto a vagas de AI Engineer · Brasília, DF</text>
+
+<path class="flow" d="M920,77 H980"/><path class="flow" d="M1040,94 V150"/><path class="flow" d="M980,167 H930"/><path class="flow" d="M850,184 V245 H875"/><path class="flow" d="M1040,184 V245 H1015"/>
+<circle r="5" fill="url(#g)"><animateMotion dur="4s" repeatCount="indefinite" path="M860,77 H1040 V167 H850 V245 H945"/></circle>
+<g class="chip" style="animation-delay:0.50s"><rect x="800" y="60" width="120" height="34" rx="17"/><text x="860.0" y="82" text-anchor="middle">pergunta</text></g><g class="chip" style="animation-delay:0.65s"><rect x="980" y="60" width="120" height="34" rx="17"/><text x="1040.0" y="82" text-anchor="middle">documentos</text></g><g class="chip" style="animation-delay:0.80s"><rect x="980" y="150" width="120" height="34" rx="17"/><text x="1040.0" y="172" text-anchor="middle">LLM</text></g><g class="chip" style="animation-delay:0.95s"><rect x="770" y="150" width="160" height="34" rx="17"/><text x="850.0" y="172" text-anchor="middle">resposta + fonte</text></g><g class="chip" style="animation-delay:1.10s"><rect x="875" y="228" width="140" height="34" rx="17"/><text x="945.0" y="250" text-anchor="middle">avaliação</text></g>
+</svg>

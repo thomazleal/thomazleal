@@ -1,8 +1,8 @@
-<img width="100%" src="./header.svg" alt="Thomaz Leal, AI Engineer · LLMs · RAG · Agentes de IA" />
-
-<p align="center">
-  <sub>Construo aplicações com IA generativa &nbsp;·&nbsp; RAG que cita a fonte e recusa o que não sabe &nbsp;·&nbsp; Agentes de IA com limites e plano B &nbsp;·&nbsp; Medir antes de afirmar</sub>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
+  <img width="100%" src="./assets/header-dark.svg" alt="Thomaz Leal, AI Engineer · LLMs · RAG · Agentes de IA. Construo aplicações com IA generativa · RAG que cita a fonte e recusa o que não sabe · Agentes de IA com limites e plano B · Medir antes de afirmar" />
+</picture>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/thomazleal/"><img src="https://img.shields.io/badge/LinkedIn-thomazleal-30363d?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
@@ -35,16 +35,11 @@ Sou formado em **Análise e Desenvolvimento de Sistemas (UniCEUB)** e estou curs
 
 ### Como uma resposta nasce nos meus projetos
 
-```mermaid
-flowchart LR
-    P([Pergunta]) --> B[Busca nos documentos]
-    B --> T{Achou trecho<br/>relevante?}
-    T -- sim --> G[Gera resposta<br/>com o LLM]
-    G --> F([Resposta + fonte citada])
-    T -- não --> R([Não tenho essa informação])
-    F --> M[(Avaliação:<br/>acerto e citação)]
-    R --> M
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/fluxo-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/fluxo-light.svg" />
+  <img width="100%" src="./assets/fluxo-dark.svg" alt="Pergunta → Busca nos documentos → Achou trecho relevante? Sim: Gera resposta com o LLM → Resposta + fonte citada. Não: Não tenho essa informação. Os dois caminhos → Avaliação: acerto e citação." />
+</picture>
 
 <br/>
 
