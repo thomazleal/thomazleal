@@ -29,31 +29,31 @@
 <g class="in" style="animation-delay:0.10s">
 <rect x="80" y="140" width="1040" height="64" rx="12" class="row"/>
 <text class="n" x="104" y="177.0">01</text>
-<text class="pn" x="148" y="177.0">Currículo conversacional</text><text class="d" x="420" y="167.0">RAG sobre a minha carreira, só com fatos verificados,</text><text class="d" x="420" y="187.0">citando a fonte e recusando o que não sabe</text>
+<text class="pn" x="148" y="177.0">Currículo conversacional</text><text class="d" x="450" y="167.0">RAG sobre a minha carreira, só com fatos verificados,</text><text class="d" x="450" y="187.0">citando a fonte e recusando o que não sabe</text>
 <rect x="1000" y="158.0" width="96" height="28" rx="14" class="pill"/>
 <circle cx="1018" cy="172.0" r="4" class="pd" style="animation-delay:0.0s"/>
 <text class="st" x="1030" y="177.0">a fazer</text></g><g class="in" style="animation-delay:0.22s">
 <rect x="80" y="214" width="1040" height="64" rx="12" class="row"/>
 <text class="n" x="104" y="251.0">02</text>
-<text class="pn" x="148" y="251.0">RAG com citação e avaliação</text><text class="d" x="420" y="251.0">busca em texto público, citação, recusa, taxa de acerto</text>
+<text class="pn" x="148" y="251.0">RAG com citação e avaliação</text><text class="d" x="450" y="251.0">busca em texto público, citação, recusa, taxa de acerto</text>
 <rect x="1000" y="232.0" width="96" height="28" rx="14" class="pill"/>
 <circle cx="1018" cy="246.0" r="4" class="pd" style="animation-delay:0.4s"/>
 <text class="st" x="1030" y="251.0">a fazer</text></g><g class="in" style="animation-delay:0.34s">
 <rect x="80" y="288" width="1040" height="64" rx="12" class="row"/>
 <text class="n" x="104" y="325.0">03</text>
-<text class="pn" x="148" y="325.0">Agente de triagem de chamados</text><text class="d" x="420" y="325.0">ferramentas, classificação, plano B para humano, logs (dados sintéticos)</text>
+<text class="pn" x="148" y="325.0">Agente de triagem de chamados</text><text class="d" x="450" y="325.0">ferramentas, classificação, plano B para humano, logs (dados sintéticos)</text>
 <rect x="1000" y="306.0" width="96" height="28" rx="14" class="pill"/>
 <circle cx="1018" cy="320.0" r="4" class="pd" style="animation-delay:0.8s"/>
 <text class="st" x="1030" y="325.0">a fazer</text></g><g class="in" style="animation-delay:0.46s">
 <rect x="80" y="362" width="1040" height="64" rx="12" class="row"/>
 <text class="n" x="104" y="399.0">04</text>
-<text class="pn" x="148" y="399.0">Extração de dados de documentos</text><text class="d" x="420" y="399.0">saída estruturada, validação, taxa de acerto</text>
+<text class="pn" x="148" y="399.0">Extração de dados de documentos</text><text class="d" x="450" y="399.0">saída estruturada, validação, taxa de acerto</text>
 <rect x="1000" y="380.0" width="96" height="28" rx="14" class="pill"/>
 <circle cx="1018" cy="394.0" r="4" class="pd" style="animation-delay:1.2s"/>
 <text class="st" x="1030" y="399.0">a fazer</text></g><g class="in" style="animation-delay:0.58s">
 <rect x="80" y="436" width="1040" height="64" rx="12" class="row"/>
 <text class="n" x="104" y="473.0">05</text>
-<text class="pn" x="148" y="473.0">Assistente HL7 / FHIR</text><text class="d" x="420" y="473.0">leitura e validação de mensagens de saúde sintéticas</text>
+<text class="pn" x="148" y="473.0">Assistente HL7 / FHIR</text><text class="d" x="450" y="473.0">leitura e validação de mensagens de saúde sintéticas</text>
 <rect x="1000" y="454.0" width="96" height="28" rx="14" class="pill"/>
 <circle cx="1018" cy="468.0" r="4" class="pd" style="animation-delay:1.6s"/>
 <text class="st" x="1030" y="473.0">a fazer</text></g>
